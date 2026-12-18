@@ -149,7 +149,7 @@ export function HowItWorksSection({ trackGetStartedClick }: HowItWorksSectionPro
         <div id="why-overleased" className="mt-12 md:mt-16 bg-white rounded-2xl p-6 md:p-10 shadow-lg border border-gray-200">
           <div className="text-center">
             <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 md:mb-6 px-2">
-              What's Included in the Guide
+              What's Included
             </h3>
             <p className="text-[0.9375rem] sm:text-base md:text-xl lg:text-xl text-gray-600 max-w-2xl mx-auto mb-6 md:mb-8 px-2 leading-relaxed">
               <span className="hidden sm:inline" aria-hidden="true">Everything you need to understand your lease situation — </span>

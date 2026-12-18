@@ -169,11 +169,11 @@ export const sendPurchaseConfirmation = async (params: PurchaseConfirmationParam
                   <div style="margin: 32px 0;">
                     <h2 style="margin: 0 0 16px; color: #1e293b; font-size: 18px; font-weight: 600;">What You'll Receive</h2>
                     <ul style="margin: 0; padding: 0 0 0 20px; color: #334155; font-size: 15px;">
-                      <li style="margin-bottom: 12px;"><strong>Your Vehicle's Estimated Market Value</strong> – An estimate based on your vehicle, mileage, condition, and location.</li>
-                      <li style="margin-bottom: 12px;"><strong>Five Lease-Exit Methods</strong> – Dealer sell-back, trade-in, buyout, transfer, and formal early termination—explained step by step.</li>
-                      <li style="margin-bottom: 12px;"><strong>Scripts, Worksheets and Action Steps</strong> – Know who to call, what to ask, which numbers to compare, and what to do next.</li>
-                      <li style="margin-bottom: 12px;"><strong>Personalized Starting Point</strong> – An initial direction based on your vehicle and stated goal.</li>
-                      <li style="margin-bottom: 12px;"><strong>Complimentary Payoff Review</strong> – Send us your dealer payoff after receiving the guide (instructions included) and we'll calculate your estimated equity.</li>
+                      <li style="margin-bottom: 12px;"><strong>Your car's value vs. what you owe</strong></li>
+                      <li style="margin-bottom: 12px;"><strong>All 5 ways out, explained simply</strong></li>
+                      <li style="margin-bottom: 12px;"><strong>Your personalized recommendation</strong></li>
+                      <li style="margin-bottom: 12px;"><strong>Step-by-step scripts and next steps</strong></li>
+                      <li style="margin-bottom: 12px;"><strong>Expert support until you're out</strong></li>
                     </ul>
                   </div>
                   

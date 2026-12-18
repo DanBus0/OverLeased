@@ -128,23 +128,23 @@ export default function ReportPurchasedPage() {
                       <ul className="space-y-2 text-sm text-gray-700">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="h-4 w-4 text-blue-600 flex-shrink-0 mt-0.5" />
-                          <span className="font-semibold">Your Vehicle's Estimated Market Value</span>
+                          <span className="font-semibold">Your car's value vs. what you owe</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="h-4 w-4 text-blue-600 flex-shrink-0 mt-0.5" />
-                          <span className="font-semibold">Five Lease-Exit Methods</span>
+                          <span className="font-semibold">All 5 ways out, explained simply</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="h-4 w-4 text-blue-600 flex-shrink-0 mt-0.5" />
-                          <span className="font-semibold">Scripts, Worksheets and Action Steps</span>
+                          <span className="font-semibold">Your personalized recommendation</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="h-4 w-4 text-blue-600 flex-shrink-0 mt-0.5" />
-                          <span className="font-semibold">Personalized Starting Point</span>
+                          <span className="font-semibold">Step-by-step scripts and next steps</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="h-4 w-4 text-blue-600 flex-shrink-0 mt-0.5" />
-                          <span className="font-semibold">Complimentary Payoff Review</span>
+                          <span className="font-semibold">Expert support until you're out</span>
                         </li>
                       </ul>
                     </div>

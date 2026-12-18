@@ -93,8 +93,8 @@ export default function HeroSection() {
                 {/* Subhead + CTA Section */}
                 <div className="mt-6 flex flex-col items-center">
                   <h2 className="text-center text-[24px] md:text-[26px] font-bold leading-snug tracking-tight mb-7">
-                    <span className="block text-slate-600">Your car may be worth more than you owe.</span>
-                    <span className="block text-blue-600 mt-1">Find out how to get out early.</span>
+                    <span className="block text-slate-600 text-balance">Your car may be worth more than you owe.</span>
+                    <span className="block text-blue-600 mt-1 text-balance">Find out how to get out early.</span>
                   </h2>
                   <Link
                     href="/get-started"
@@ -190,8 +190,12 @@ export default function HeroSection() {
                 {/* Subhead + CTA Section - Mobile */}
                 <div className="mt-2 flex flex-col items-center">
                   <h2 className="text-center text-[19px] font-bold leading-snug tracking-tight mb-6">
-                    <span className="block text-slate-600">Your car may be worth more than you owe.</span>
-                    <span className="block text-blue-600 mt-1">Find out how to get out early.</span>
+                    <span className="block text-slate-600 text-balance">
+                      Your car may be worth
+                      <br />
+                      more than you owe.
+                    </span>
+                    <span className="block text-blue-600 mt-1 text-balance">Find out how to get out early.</span>
                   </h2>
                   <Link
                     href="/get-started"
