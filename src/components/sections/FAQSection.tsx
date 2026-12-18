@@ -7,6 +7,10 @@ import { HelpCircle } from "lucide-react";
 export function FAQSection() {
   const faqs = [
     {
+      question: "Can I really get out of my lease early?",
+      answer: "Yes. Most leases can be bought out at any time, and a dealer can buy your car out of the lease for you. If your car is worth more than you owe, you may even walk away with cash. Your guide shows you exactly which options fit your car and how to do it."
+    },
+    {
       question: "What's included in the guide?",
       answer: "Your personalized guide includes: lease payoff information from your lender, estimated market value, calculated equity position (positive or negative), all available exit options with associated costs, our expert recommendation for your specific situation, and a clear breakdown of the financial implications of each option."
     },
@@ -19,8 +23,8 @@ export function FAQSection() {
       answer: "Guides are delivered within 24-48 hours via email."
     },
     {
-      question: "What if I have negative equity?",
-      answer: "We'll show you exactly how much negative equity you have and explain all your options, including strategies to minimize costs. Many drivers with negative equity still have viable paths forward - our guide helps you understand them clearly."
+      question: "What if my car is worth less than I owe?",
+      answer: "You still have options. Your guide shows you the lowest-cost ways out, such as transferring your lease, trading in toward another car, or timing your exit, so you can compare what each one would cost before you decide."
     },
     {
       question: "Will this affect my credit score or lease?",
@@ -74,7 +78,7 @@ export function FAQSection() {
             Still Have Questions?
           </h3>
           <p className="text-[0.9375rem] md:text-base text-gray-600 mb-5 md:mb-6 max-w-2xl mx-auto px-2 leading-relaxed">
-            Our team is here to help and will respond within one business day.
+            Our team is here to help and will respond<br className="md:hidden" /> within one business day.
           </p>
           <div className="flex justify-center">
             <div className="text-center p-3 md:p-0">

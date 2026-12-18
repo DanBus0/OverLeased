@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { CheckCircle, ArrowLeft, Lock, CreditCard } from "lucide-react";
+import { CheckCircle, ArrowLeft, Lock, CreditCard, ChevronDown } from "lucide-react";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import { supabase } from "@/integrations/supabase/client";
@@ -150,6 +150,7 @@ export default function CheckoutPage() {
   const [clientSecret, setClientSecret] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [isOrderOpen, setIsOrderOpen] = useState(false);
 
   useEffect(() => {
     const initializeCheckout = async () => {
@@ -280,15 +281,26 @@ export default function CheckoutPage() {
           </Button>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <div>
+            <div className="order-2 md:order-1">
               <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsOrderOpen(!isOrderOpen)}
+                    className="w-full flex items-center justify-between md:hidden"
+                  >
+                    <CardTitle className="flex items-center gap-2 text-base">
+                      <CheckCircle className="h-5 w-5 text-green-600" />
+                      View order details ($39.00)
+                    </CardTitle>
+                    <ChevronDown className={`h-5 w-5 text-muted-foreground transition-transform flex-shrink-0 ${isOrderOpen ? "rotate-180" : ""}`} />
+                  </button>
+                  <CardTitle className="hidden md:flex items-center gap-2">
                     <CheckCircle className="h-5 w-5 text-green-600" />
                     Order Summary
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-6">
+                <CardContent className={`space-y-6 ${isOrderOpen ? "block" : "hidden"} md:block`}>
                   <div>
                     <h3 className="font-semibold text-lg mb-2">Personalized Lease Exit Guide</h3>
                     <p className="text-sm text-muted-foreground mb-4">
@@ -318,23 +330,23 @@ export default function CheckoutPage() {
                     <ul className="space-y-3 text-sm">
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                        <span className="font-medium">Your Vehicle's Estimated Market Value</span>
+                        <span className="font-medium">Your car's value vs. what you owe</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                        <span className="font-medium">Five Lease-Exit Methods</span>
+                        <span className="font-medium">All 5 ways out, explained simply</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                        <span className="font-medium">Scripts, Worksheets and Action Steps</span>
+                        <span className="font-medium">Your personalized recommendation</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                        <span className="font-medium">Personalized Starting Point</span>
+                        <span className="font-medium">Step-by-step scripts and next steps</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                        <span className="font-medium">Complimentary Payoff Review</span>
+                        <span className="font-medium">Expert support until you're out</span>
                       </li>
                     </ul>
                   </div>
@@ -352,7 +364,7 @@ export default function CheckoutPage() {
               </Card>
             </div>
 
-            <div>
+            <div className="order-1 md:order-2">
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">

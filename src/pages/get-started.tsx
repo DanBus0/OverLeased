@@ -107,7 +107,7 @@ export default function GetStartedPage() {
   };
 
   const validateStep1 = () => {
-    if (!formData.firstName || !formData.customerGoal || !formData.year || !formData.make || !formData.model || !formData.trim || !formData.vehicleCondition || !formData.mileage || !formData.zipCode || !formData.email) {
+    if (!formData.firstName || !formData.customerGoal || !formData.year || !formData.make || !formData.model || !formData.vehicleCondition || !formData.mileage || !formData.zipCode || !formData.email) {
       setError("Please fill in all required fields.");
       return false;
     }
@@ -340,16 +340,26 @@ export default function GetStartedPage() {
 
                     <CardTitle className="text-xl sm:text-2xl md:text-[1.75rem] text-gray-900 text-center">
                       {currentStep === 1 ? (
-                        <>Get Your Personalized Lease Exit Guide</>
+                        <>
+                          Get Your Personalized
+                          <br className="md:hidden" />
+                          <span className="hidden md:inline"> </span>
+                          Lease Exit Guide
+                        </>
                       ) : (
-                        <>Complete Your Purchase</>
+                        <>
+                          Your {formData.year} {formData.make} {formData.model}
+                          <br className="md:hidden" />
+                          <span className="hidden md:inline"> </span>
+                          Lease Exit Guide
+                        </>
                       )}
                     </CardTitle>
                     <p className="text-[0.8125rem] sm:text-sm md:text-base text-gray-600 text-center px-2">
                       {currentStep === 1 ? (
                         <>Tell us about your leased vehicle to get started</>
                       ) : (
-                        <>Secure your detailed guide</>
+                        <>Built for your car, mileage and goal.</>
                       )}
                     </p>
                   </CardHeader>
@@ -364,76 +374,8 @@ export default function GetStartedPage() {
 
                     {currentStep === 1 && (
                       <form onSubmit={handleContinueToStep2} className="space-y-6">
-                        {/* First Line: First Name, Email Address, What's Your Goal */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                          <div className="space-y-2">
-                            <Label htmlFor="firstName" className="text-sm font-medium text-gray-700">
-                              First Name *
-                            </Label>
-                            <Input
-                              id="firstName"
-                              name="firstName"
-                              type="text"
-                              required
-                              value={formData.firstName}
-                              onChange={handleInputChange}
-                              placeholder="e.g., John"
-                              className={`h-12 text-[0.8125rem] sm:text-base focus:bg-blue-50 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200 placeholder:text-[0.6875rem] sm:placeholder:text-sm placeholder:text-gray-400 sm:placeholder:text-gray-500 ${
-                                formData.firstName ? 'bg-blue-50' : 'bg-white'
-                              }`}
-                            />
-                          </div>
-
-                          <div className="space-y-2">
-                            <Label htmlFor="email" className="text-sm font-medium text-gray-700">
-                              Email Address *
-                            </Label>
-                            <Input
-                              id="email"
-                              name="email"
-                              type="email"
-                              required
-                              value={formData.email}
-                              onChange={handleInputChange}
-                              placeholder="your@email.com"
-                              className={`h-12 text-[0.8125rem] sm:text-base focus:bg-blue-50 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200 placeholder:text-[0.6875rem] sm:placeholder:text-sm placeholder:text-gray-400 sm:placeholder:text-gray-500 ${
-                                formData.email ? 'bg-blue-50' : 'bg-white'
-                              }`}
-                            />
-                          </div>
-
-                          <div className="space-y-2">
-                            <Label htmlFor="customerGoal" className="text-sm font-medium text-gray-700">
-                              What's Your Goal? *
-                            </Label>
-                            <Select 
-                              value={formData.customerGoal} 
-                              onValueChange={(value) => handleSelectChange("customerGoal", value)}
-                              required
-                            >
-                              <SelectTrigger 
-                                id="customerGoal"
-                                className={`h-12 text-[0.8125rem] sm:text-base focus:bg-blue-50 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200 ${
-                                  formData.customerGoal 
-                                    ? 'bg-blue-50' 
-                                    : 'bg-white [&>span]:text-[0.6875rem] sm:[&>span]:text-sm [&>span]:text-gray-400 sm:[&>span]:text-gray-500'
-                                }`}
-                              >
-                                <SelectValue placeholder="Select your goal" />
-                              </SelectTrigger>
-                              <SelectContent className="font-sans">
-                                <SelectItem value="no-longer-need" className="text-[0.8125rem] sm:text-base">No Longer Need A Vehicle</SelectItem>
-                                <SelectItem value="different-vehicle" className="text-[0.8125rem] sm:text-base">Want A Different Vehicle</SelectItem>
-                                <SelectItem value="keep-current" className="text-[0.8125rem] sm:text-base">Want To Keep Current Vehicle</SelectItem>
-                                <SelectItem value="lower-cost" className="text-[0.8125rem] sm:text-base">Lower Monthly Cost</SelectItem>
-                                <SelectItem value="not-sure" className="text-[0.8125rem] sm:text-base">Not Sure</SelectItem>
-                              </SelectContent>
-                            </Select>
-                          </div>
-                        </div>
-
-                        {/* Second Line: Year, Make, Model, Trim */}
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        {/* First Line: Year, Make, Model, Trim */}
+                        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="year" className="text-sm font-medium text-gray-700">
                               Year *
@@ -442,6 +384,7 @@ export default function GetStartedPage() {
                               id="year"
                               name="year"
                               type="text"
+                              inputMode="numeric"
                               required
                               value={formData.year}
                               onChange={handleInputChange}
@@ -491,13 +434,12 @@ export default function GetStartedPage() {
 
                           <div className="space-y-2">
                             <Label htmlFor="trim" className="text-sm font-medium text-gray-700">
-                              Trim *
+                              Trim
                             </Label>
                             <Input
                               id="trim"
                               name="trim"
                               type="text"
-                              required
                               value={formData.trim}
                               onChange={handleInputChange}
                               placeholder="e.g., SE or I'm not sure"
@@ -508,9 +450,48 @@ export default function GetStartedPage() {
                           </div>
                         </div>
 
-                        {/* Third Line: Vehicle Condition, Current Mileage, Zip Code */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                          <div className="space-y-2">
+                        {/* Second Line: Current Mileage, Vehicle Condition, Zip Code */}
+                        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+                          <div className="space-y-2 order-1">
+                            <Label htmlFor="mileage" className="text-sm font-medium text-gray-700">
+                              Current Mileage *
+                            </Label>
+                            <Input
+                              id="mileage"
+                              name="mileage"
+                              type="text"
+                              inputMode="numeric"
+                              required
+                              value={formData.mileage}
+                              onChange={handleInputChange}
+                              placeholder="e.g., 25,000"
+                              className={`h-12 text-[0.8125rem] sm:text-base focus:bg-blue-50 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200 placeholder:text-[0.6875rem] sm:placeholder:text-sm placeholder:text-gray-400 sm:placeholder:text-gray-500 ${
+                                formData.mileage ? 'bg-blue-50' : 'bg-white'
+                              }`}
+                            />
+                          </div>
+
+                          <div className="space-y-2 order-2 md:order-3">
+                            <Label htmlFor="zipCode" className="text-sm font-medium text-gray-700">
+                              ZIP Code *
+                            </Label>
+                            <Input
+                              id="zipCode"
+                              name="zipCode"
+                              type="text"
+                              inputMode="numeric"
+                              required
+                              value={formData.zipCode}
+                              onChange={handleInputChange}
+                              placeholder="e.g., 90210"
+                              maxLength={5}
+                              className={`h-12 text-[0.8125rem] sm:text-base focus:bg-blue-50 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200 placeholder:text-[0.6875rem] sm:placeholder:text-sm placeholder:text-gray-400 sm:placeholder:text-gray-500 ${
+                                formData.zipCode ? 'bg-blue-50' : 'bg-white'
+                              }`}
+                            />
+                          </div>
+
+                          <div className="space-y-2 col-span-2 md:col-span-1 order-3 md:order-2">
                             <Label htmlFor="vehicleCondition" className="text-sm font-medium text-gray-700">
                               Vehicle Condition *
                             </Label>
@@ -537,40 +518,71 @@ export default function GetStartedPage() {
                               </SelectContent>
                             </Select>
                           </div>
+                        </div>
+
+                        {/* Third Line: What's Your Goal, First Name, Email Address */}
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                          <div className="space-y-2">
+                            <Label htmlFor="customerGoal" className="text-sm font-medium text-gray-700">
+                              What's Your Goal? *
+                            </Label>
+                            <Select 
+                              value={formData.customerGoal} 
+                              onValueChange={(value) => handleSelectChange("customerGoal", value)}
+                              required
+                            >
+                              <SelectTrigger 
+                                id="customerGoal"
+                                className={`h-12 text-[0.8125rem] sm:text-base focus:bg-blue-50 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200 ${
+                                  formData.customerGoal 
+                                    ? 'bg-blue-50' 
+                                    : 'bg-white [&>span]:text-[0.6875rem] sm:[&>span]:text-sm [&>span]:text-gray-400 sm:[&>span]:text-gray-500'
+                                }`}
+                              >
+                                <SelectValue placeholder="Select your goal" />
+                              </SelectTrigger>
+                              <SelectContent className="font-sans">
+                                <SelectItem value="no-longer-need" className="text-[0.8125rem] sm:text-base">No Longer Need A Vehicle</SelectItem>
+                                <SelectItem value="different-vehicle" className="text-[0.8125rem] sm:text-base">Want A Different Vehicle</SelectItem>
+                                <SelectItem value="keep-current" className="text-[0.8125rem] sm:text-base">Want To Keep Current Vehicle</SelectItem>
+                                <SelectItem value="lower-cost" className="text-[0.8125rem] sm:text-base">Lower Monthly Cost</SelectItem>
+                                <SelectItem value="not-sure" className="text-[0.8125rem] sm:text-base">Not Sure</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
 
                           <div className="space-y-2">
-                            <Label htmlFor="mileage" className="text-sm font-medium text-gray-700">
-                              Current Mileage *
+                            <Label htmlFor="firstName" className="text-sm font-medium text-gray-700">
+                              First Name *
                             </Label>
                             <Input
-                              id="mileage"
-                              name="mileage"
+                              id="firstName"
+                              name="firstName"
                               type="text"
                               required
-                              value={formData.mileage}
+                              value={formData.firstName}
                               onChange={handleInputChange}
-                              placeholder="e.g., 25,000"
+                              placeholder="e.g., John"
                               className={`h-12 text-[0.8125rem] sm:text-base focus:bg-blue-50 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200 placeholder:text-[0.6875rem] sm:placeholder:text-sm placeholder:text-gray-400 sm:placeholder:text-gray-500 ${
-                                formData.mileage ? 'bg-blue-50' : 'bg-white'
+                                formData.firstName ? 'bg-blue-50' : 'bg-white'
                               }`}
                             />
                           </div>
 
                           <div className="space-y-2">
-                            <Label htmlFor="zipCode" className="text-sm font-medium text-gray-700">
-                              ZIP Code *
+                            <Label htmlFor="email" className="text-sm font-medium text-gray-700">
+                              Email Address *
                             </Label>
                             <Input
-                              id="zipCode"
-                              name="zipCode"
-                              type="text"
+                              id="email"
+                              name="email"
+                              type="email"
                               required
-                              value={formData.zipCode}
+                              value={formData.email}
                               onChange={handleInputChange}
-                              placeholder="e.g., 90210"
-                              maxLength={5}
+                              placeholder="your@email.com"
                               className={`h-12 text-[0.8125rem] sm:text-base focus:bg-blue-50 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200 placeholder:text-[0.6875rem] sm:placeholder:text-sm placeholder:text-gray-400 sm:placeholder:text-gray-500 ${
-                                formData.zipCode ? 'bg-blue-50' : 'bg-white'
+                                formData.email ? 'bg-blue-50' : 'bg-white'
                               }`}
                             />
                           </div>
@@ -606,171 +618,51 @@ export default function GetStartedPage() {
                     )}
 
                     {currentStep === 2 && (
-                      <form ref={step2FormRef} onSubmit={handlePurchase} className="space-y-6">
-                        {/* Order Summary */}
-                        <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-6 space-y-4">
-                          <h3 className="text-base md:text-lg font-bold text-gray-900">Your Information</h3>
-                          <div className="space-y-2 text-sm">
-                            <div className="flex justify-between">
-                              <span className="text-gray-600">Name:</span>
-                              <span className="font-semibold text-gray-900">{formData.firstName}</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-gray-600">Goal:</span>
-                              <span className="font-semibold text-gray-900">
-                                {formData.customerGoal === "no-longer-need" && "No Longer Need A Vehicle"}
-                                {formData.customerGoal === "different-vehicle" && "Want A Different Vehicle"}
-                                {formData.customerGoal === "keep-current" && "Want To Keep Current Vehicle"}
-                                {formData.customerGoal === "lower-cost" && "Lower Monthly Cost"}
-                                {formData.customerGoal === "not-sure" && "Not Sure"}
-                              </span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-gray-600">Vehicle:</span>
-                              <span className="font-semibold text-gray-900">{formData.year} {formData.make} {formData.model}</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-gray-600">Trim:</span>
-                              <span className="font-semibold text-gray-900">{formData.trim}</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-gray-600">Condition:</span>
-                              <span className="font-semibold text-gray-900 capitalize">{formData.vehicleCondition}</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-gray-600">Mileage:</span>
-                              <span className="font-semibold text-gray-900">{formData.mileage} miles</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-gray-600">Location:</span>
-                              <span className="font-semibold text-gray-900">ZIP {formData.zipCode}</span>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Callout */}
+                      <form ref={step2FormRef} onSubmit={handlePurchase} className="space-y-6 pb-24 md:pb-0">
+                        {/* Intro line */}
                         <div className="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-lg">
-                          <p className="text-lg font-bold text-blue-900">
-                            We'll Show You How to End Your Lease Early
+                          <p className="text-base font-bold text-blue-900">
+                            Find out if your car is worth more than you owe, and the cheapest way out of your lease.
                           </p>
                         </div>
 
-                        {/* What You'll Receive */}
+                        {/* What You'll Get */}
                         <div className="space-y-4">
-                          <h3 className="text-lg font-bold text-gray-900">What You'll Receive</h3>
+                          <h3 className="text-lg font-bold text-gray-900">What you'll get</h3>
                           <div className="space-y-3">
                             <div className="flex items-start gap-3">
                               <CheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
                               <div>
-                                <p className="font-semibold text-gray-900">Your Vehicle's Estimated Market Value</p>
-                                <p className="text-sm text-gray-600">An estimate based on your vehicle, mileage, condition, and location.</p>
+                                <p className="font-semibold text-gray-900">Whether you could walk away with cash</p>
+                                <p className="text-sm text-gray-600">We compare what your car is worth today with what it costs to buy it out of your lease. If it's worth more, that difference can go in your pocket.</p>
                               </div>
                             </div>
                             <div className="flex items-start gap-3">
                               <CheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
                               <div>
-                                <p className="font-semibold text-gray-900">Five Lease-Exit Methods</p>
-                                <p className="text-sm text-gray-600">Dealer sell-back, trade-in, buyout, transfer, and formal early termination—explained step by step.</p>
+                                <p className="font-semibold text-gray-900">Every way out of your lease, explained simply</p>
+                                <p className="text-sm text-gray-600">Selling back to a dealer, trading in, buying it out, transferring it, or ending it early. What each one costs and when it makes sense.</p>
                               </div>
                             </div>
                             <div className="flex items-start gap-3">
                               <CheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
                               <div>
-                                <p className="font-semibold text-gray-900">Scripts, Worksheets and Action Steps</p>
-                                <p className="text-sm text-gray-600">Know who to call, what to ask, which numbers to compare, and what to do next.</p>
+                                <p className="font-semibold text-gray-900">Your recommended path</p>
+                                <p className="text-sm text-gray-600">The option that fits your car and your goal, so you're not guessing.</p>
                               </div>
                             </div>
                             <div className="flex items-start gap-3">
                               <CheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
                               <div>
-                                <p className="font-semibold text-gray-900">Personalized Starting Point</p>
-                                <p className="text-sm text-gray-600">An initial direction based on your vehicle and stated goal.</p>
+                                <p className="font-semibold text-gray-900">Exactly what to say and do</p>
+                                <p className="text-sm text-gray-600">Who to call, what to ask for, which numbers to compare, and your next steps.</p>
                               </div>
                             </div>
                             <div className="flex items-start gap-3">
                               <CheckCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
                               <div>
-                                <p className="font-semibold text-gray-900">Complimentary Payoff Review</p>
-                                <p className="text-sm text-gray-600">Send us your dealer payoff after receiving the guide (instructions included) and we'll calculate your estimated equity.</p>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Preview Your Personalized Reports Section */}
-                        <div className="space-y-6 pt-6 border-t border-gray-200">
-                          <div className="text-center space-y-2">
-                            <h3 className="text-lg md:text-xl font-bold text-gray-900">See What You'll Receive</h3>
-                            <p className="text-sm text-gray-600">Click any image to view it larger</p>
-                          </div>
-                          
-                          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-                            {/* Personalized Lease Exit Guide */}
-                            <div 
-                              className="group relative bg-white border-2 border-gray-200 rounded-xl overflow-hidden hover:border-blue-400 hover:shadow-lg transition-all duration-300 cursor-pointer"
-                              onClick={() => setLightboxImage('/01-personalized-guide.png')}
-                            >
-                              <div className="relative aspect-[8.5/11] bg-gray-50">
-                                <Image 
-                                  src="/01-personalized-guide.png"
-                                  alt="Personalized Lease Exit Guide Preview"
-                                  fill
-                                  className="object-contain p-2"
-                                  sizes="(max-width: 768px) 100vw, 33vw"
-                                />
-                                <div className="absolute inset-0 bg-blue-600/0 group-hover:bg-blue-600/10 transition-colors duration-300 flex items-center justify-center">
-                                  <ZoomIn className="h-8 w-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                                </div>
-                              </div>
-                              <div className="p-4 text-center border-t border-gray-200">
-                                <p className="text-sm font-semibold text-gray-900">Personalized Lease Exit Guide</p>
-                                <p className="text-xs text-gray-600 mt-1">Step-by-step instructions for your situation</p>
-                              </div>
-                            </div>
-
-                            {/* Equity Examples */}
-                            <div 
-                              className="group relative bg-white border-2 border-gray-200 rounded-xl overflow-hidden hover:border-blue-400 hover:shadow-lg transition-all duration-300 cursor-pointer"
-                              onClick={() => setLightboxImage('/ChatGPT_Image_Aug_3_2026_01_00_32_PM.png')}
-                            >
-                              <div className="relative aspect-[8.5/11] bg-gray-50">
-                                <Image 
-                                  src="/ChatGPT_Image_Aug_3_2026_01_00_32_PM.png"
-                                  alt="Equity Examples Preview"
-                                  fill
-                                  className="object-contain p-2"
-                                  sizes="(max-width: 768px) 100vw, 33vw"
-                                />
-                                <div className="absolute inset-0 bg-blue-600/0 group-hover:bg-blue-600/10 transition-colors duration-300 flex items-center justify-center">
-                                  <ZoomIn className="h-8 w-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                                </div>
-                              </div>
-                              <div className="p-4 text-center border-t border-gray-200">
-                                <p className="text-sm font-semibold text-gray-900">Equity Examples</p>
-                                <p className="text-xs text-gray-600 mt-1">Real scenarios showing positive and negative equity</p>
-                              </div>
-                            </div>
-
-                            {/* Personalized Payoff Review */}
-                            <div 
-                              className="group relative bg-white border-2 border-gray-200 rounded-xl overflow-hidden hover:border-blue-400 hover:shadow-lg transition-all duration-300 cursor-pointer"
-                              onClick={() => setLightboxImage('/04-personalized-payoff-review.png')}
-                            >
-                              <div className="relative aspect-[8.5/11] bg-gray-50">
-                                <Image 
-                                  src="/04-personalized-payoff-review.png"
-                                  alt="Personalized Payoff Review Preview"
-                                  fill
-                                  className="object-contain p-2"
-                                  sizes="(max-width: 768px) 100vw, 33vw"
-                                />
-                                <div className="absolute inset-0 bg-blue-600/0 group-hover:bg-blue-600/10 transition-colors duration-300 flex items-center justify-center">
-                                  <ZoomIn className="h-8 w-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                                </div>
-                              </div>
-                              <div className="p-4 text-center border-t border-gray-200">
-                                <p className="text-sm font-semibold text-gray-900">Personalized Payoff Review</p>
-                                <p className="text-xs text-gray-600 mt-1">Your exact equity calculation and next steps</p>
+                                <p className="font-semibold text-gray-900">We're with you the whole way</p>
+                                <p className="text-sm text-gray-600">Questions about your payoff, a dealer's offer, or what to do next? Email us anytime and a real person will help you through it.</p>
                               </div>
                             </div>
                           </div>
@@ -778,20 +670,6 @@ export default function GetStartedPage() {
 
                         {/* Action Buttons */}
                         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-                          <Button 
-                            type="submit" 
-                            disabled={isSubmitting}
-                            className="w-full h-12 sm:h-14 sm:flex-[2] sm:order-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-base font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                          >
-                            {isSubmitting ? (
-                              "Processing..."
-                            ) : (
-                              <>
-                                Buy My Guide — $39
-                              </>
-                            )}
-                          </Button>
-
                           <Button 
                             type="button"
                             onClick={handleBackToStep1}
@@ -801,6 +679,22 @@ export default function GetStartedPage() {
                             <ArrowLeft className="h-5 w-5 mr-2" />
                             Back
                           </Button>
+
+                          <div className="fixed md:static bottom-0 left-0 right-0 z-40 bg-white md:bg-transparent border-t md:border-t-0 border-gray-200 p-4 md:p-0 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] md:shadow-none sm:flex-[2] sm:order-2">
+                            <Button 
+                              type="submit" 
+                              disabled={isSubmitting}
+                              className="w-full h-12 sm:h-14 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-base font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 max-w-lg mx-auto md:max-w-none md:mx-0"
+                            >
+                              {isSubmitting ? (
+                                "Processing..."
+                              ) : (
+                                <>
+                                  Get My Guide - $39
+                                </>
+                              )}
+                            </Button>
+                          </div>
                         </div>
 
                         {/* Trust Indicators */}
@@ -822,7 +716,7 @@ export default function GetStartedPage() {
           </div>
         </main>
         
-        <Footer />
+        <Footer minimalOnMobile />
       </div>
 
       {/* Lightbox Dialog */}

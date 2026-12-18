@@ -53,65 +53,69 @@ export default function HeroSection() {
 
   return (
     <section className="relative bg-sky-50 overflow-hidden">
-      <div className="w-full">
-        <div className="text-center pt-16">
+      <div
+        className="pointer-events-none absolute -top-32 -left-24 h-96 w-96 rounded-full bg-blue-300/30 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute top-10 right-[-6rem] h-[28rem] w-[28rem] rounded-full bg-sky-300/30 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-300/60 to-transparent"
+        aria-hidden="true"
+      />
+
+      <div className="w-full relative">
+        <div className="text-center pt-20 md:pt-24">
           {/* UNIFIED BOX - Desktop & Tablet */}
           <div className="hidden md:block">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-6">
               <div className="space-y-8">
+                <div className="flex justify-center">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase text-blue-600">
+                    <span className="h-px w-8 bg-blue-400/70" />
+                    Lease Exit Guide
+                    <span className="h-px w-8 bg-blue-400/70" />
+                  </span>
+                </div>
+
                 {/* Tablet title */}
                 <h1 className="text-[2.75rem] lg:text-6xl font-bold mb-0 leading-tight block lg:hidden text-slate-900">
                   <span className="block">End Your Car Lease Early</span>
-                  <span className="flex items-center justify-center gap-3 text-slate-700 -mt-1 text-[2.25rem] font-normal">
-                    <div className="flex-shrink-0 w-7 h-7 bg-blue-600 rounded-full flex items-center justify-center shadow-sm">
-                      <ArrowRight className="h-4 w-4 text-white" strokeWidth={2.5} />
-                    </div>
-                    <span>Understand Your Lease Options</span>
-                  </span>
                 </h1>
-                
+
                 {/* Desktop title */}
                 <h1 className="text-[4rem] font-bold leading-tight hidden lg:block text-slate-900 mb-0">
                   <span className="block">End Your Car Lease Early</span>
-                  <span className="flex items-center justify-center gap-3 text-slate-700 -mt-1 text-[2.75rem] font-normal">
-                    <div className="flex-shrink-0 w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center shadow-sm">
-                      <ArrowRight className="h-4.5 w-4.5 text-white" strokeWidth={2.5} />
-                    </div>
-                    <span>Understand Your Lease Exit Options</span>
-                  </span>
                 </h1>
-                
-                {/* CTA Section */}
-                <div className="mt-8 flex justify-center">
-                  <div className="bg-white rounded-2xl shadow-lg border border-blue-400/60 p-7 max-w-2xl w-full ring-1 ring-blue-200/50 hover:border-blue-500/70 hover:shadow-xl transition-all duration-300">
-                    <div className="text-center mb-5">
-                      <h2 className="text-xl md:text-2xl font-bold text-slate-900 mb-2">
-                        Get A Personalized Lease Exit Guide
-                      </h2>
-                      <p className="text-sm md:text-base text-slate-600">
-                        Understand your lease-exit options and determine what to do next.
-                      </p>
-                    </div>
-                    <div className="flex justify-center mb-5">
-                      <Link
-                        href="/get-started"
-                        prefetch={true}
-                        scroll
-                        onClick={() => {
-                          trackGetStartedClick("hero");
-                          try { sessionStorage.setItem("forceScrollTopOnGetStarted", "1"); } catch {}
-                        }}
-                        className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white text-base md:text-lg px-8 md:px-10 py-3.5 md:py-3 shadow-lg transition-colors duration-200 font-bold rounded-2xl border-0"
-                      >
-                        Get My Personalized Guide — $39
-                        <FileText className="ml-2.5 h-4 w-4 md:h-5 md:w-5" />
-                      </Link>
-                    </div>
-                  </div>
+
+                {/* Subhead + CTA Section */}
+                <div className="mt-6 flex flex-col items-center">
+                  <h2 className="text-center text-[24px] md:text-[26px] font-bold leading-snug tracking-tight mb-7">
+                    <span className="block text-slate-600">Your car may be worth more than you owe.</span>
+                    <span className="block text-blue-600 mt-1">Find out how to get out early.</span>
+                  </h2>
+                  <Link
+                    href="/get-started"
+                    prefetch={true}
+                    scroll
+                    onClick={() => {
+                      trackGetStartedClick("hero");
+                      try { sessionStorage.setItem("forceScrollTopOnGetStarted", "1"); } catch {}
+                    }}
+                    className="group inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white text-base md:text-lg px-8 md:px-10 py-3.5 md:py-3 shadow-lg hover:shadow-2xl hover:shadow-blue-500/30 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 font-bold rounded-2xl border-0"
+                  >
+                    Check My Lease Options
+                    <ArrowRight className="ml-2.5 h-4 w-4 md:h-5 md:w-5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
+                  <span className="mt-3 inline-flex items-center rounded-full px-4 py-1 text-xs md:text-sm text-slate-500 italic">
+                    Personalized Guide, $39
+                  </span>
                 </div>
 
                 {/* FAQ Section - Now inside the same box */}
-                <div className="mt-16">
+                <div className="!mt-16">
                   {/* FAQ Heading */}
                   <div className="text-center mb-6">
                     <div className="inline-block relative">
@@ -169,55 +173,46 @@ export default function HeroSection() {
           <div className="md:hidden">
             <div className="mx-auto max-w-lg px-4 pb-6 pt-4">
               <div className="space-y-6">
+                <div className="flex justify-center">
+                  <span className="inline-flex items-center gap-2 text-[0.6875rem] font-bold tracking-[0.2em] uppercase text-blue-600">
+                    <span className="h-px w-6 bg-blue-400/70" />
+                    Lease Exit Guide
+                    <span className="h-px w-6 bg-blue-400/70" />
+                  </span>
+                </div>
+
                 {/* Hero Title - Mobile */}
                 <h1 className="text-[2.5rem] sm:text-[3rem] font-bold leading-[1.1] sm:leading-tight text-slate-900">
                   <span className="block">End Your Car</span>
                   <span className="block">Lease Early</span>
                 </h1>
-                
-                {/* Badge - Mobile */}
-                <div className="flex justify-center">
-                  <div className="inline-flex items-center gap-2 px-5 py-2 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-lg shadow-sm">
-                    <div className="flex-shrink-0 w-5 h-5 bg-blue-600 rounded-full flex items-center justify-center shadow-sm">
-                      <ArrowRight className="h-3 w-3 text-white" strokeWidth={2.5} />
-                    </div>
-                    <span className="text-[0.9375rem] font-semibold text-blue-900 whitespace-nowrap">
-                      Understand Your Lease Exit Options
-                    </span>
-                  </div>
-                </div>
-                
-                {/* CTA Section - Mobile */}
-                <div className="mt-2">
-                  <div className="bg-white rounded-2xl shadow-lg border border-blue-400/60 p-6 ring-1 ring-blue-200/50 hover:border-blue-500/70 hover:shadow-xl transition-all duration-300 w-full">
-                    <div className="text-center mb-5">
-                      <h2 className="text-xl font-bold text-slate-900 mb-2 leading-tight">
-                        Get a Personalized<br />Lease Exit Guide
-                      </h2>
-                      <p className="text-[0.9375rem] text-slate-600 leading-relaxed">
-                        Understand your lease-exit options and determine what to do next.
-                      </p>
-                    </div>
-                    <div className="flex justify-center mb-4">
-                      <Link
-                        href="/get-started"
-                        prefetch={true}
-                        scroll
-                        onClick={() => {
-                          trackGetStartedClick("hero");
-                          try { sessionStorage.setItem("forceScrollTopOnGetStarted", "1"); } catch {}
-                        }}
-                        className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white text-[0.875rem] px-5 py-2.5 shadow-lg transition-colors duration-200 font-bold rounded-xl border-0 w-full max-w-[280px] whitespace-nowrap"
-                      >
-                        Get My Personalized Guide — $39
-                        <FileText className="ml-2 h-4 w-4 flex-shrink-0" />
-                      </Link>
-                    </div>
-                  </div>
+
+                {/* Subhead + CTA Section - Mobile */}
+                <div className="mt-2 flex flex-col items-center">
+                  <h2 className="text-center text-[19px] font-bold leading-snug tracking-tight mb-6">
+                    <span className="block text-slate-600">Your car may be worth more than you owe.</span>
+                    <span className="block text-blue-600 mt-1">Find out how to get out early.</span>
+                  </h2>
+                  <Link
+                    href="/get-started"
+                    prefetch={true}
+                    scroll
+                    onClick={() => {
+                      trackGetStartedClick("hero");
+                      try { sessionStorage.setItem("forceScrollTopOnGetStarted", "1"); } catch {}
+                    }}
+                    className="group inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white text-[0.875rem] px-5 py-2.5 shadow-lg hover:shadow-xl hover:shadow-blue-500/30 active:scale-[0.98] transition-all duration-200 font-bold rounded-xl border-0 w-full max-w-[280px] whitespace-nowrap"
+                  >
+                    Check My Lease Options
+                    <ArrowRight className="ml-2 h-4 w-4 flex-shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
+                  <span className="mt-3 inline-flex items-center rounded-full px-4 py-1 text-xs text-slate-500 italic">
+                    Personalized Guide, $39
+                  </span>
                 </div>
 
                 {/* FAQ Section - Now inside the same box */}
-                <div className="mt-4">
+                <div className="!mt-10">
                   {/* FAQ Heading */}
                   <div className="text-center mb-5">
                     <div className="inline-block relative">
@@ -228,7 +223,7 @@ export default function HeroSection() {
                     </div>
                   </div>
                   
-                  <Accordion type="single" collapsible className="grid grid-cols-1 gap-3 mb-0">
+                  <Accordion type="single" collapsible className="grid grid-cols-2 gap-2.5 mb-0">
                     {faqItems.map((item, index) => {
                       const IconComponent = item.icon;
                       
@@ -238,25 +233,25 @@ export default function HeroSection() {
                           value={`faq-${index}`}
                           className="bg-white border-2 border-slate-200 text-slate-900 hover:border-blue-300 hover:shadow-lg transition-all duration-300 rounded-xl overflow-hidden"
                         >
-                          <AccordionTrigger className="hover:no-underline px-6 pt-6 pb-3 [&>svg]:hidden">
-                            <div className="flex flex-col items-center text-center w-full gap-2.5">
-                              <div className={`${item.iconBg} rounded-lg w-12 h-12 flex items-center justify-center flex-shrink-0 shadow-sm`}>
-                                <IconComponent className={`h-6 w-6 ${item.iconColor}`} />
+                          <AccordionTrigger className="hover:no-underline px-3 pt-3 pb-2 [&>svg]:hidden">
+                            <div className="flex flex-col items-center text-center w-full gap-1.5">
+                              <div className={`${item.iconBg} rounded-lg w-10 h-10 flex items-center justify-center flex-shrink-0 shadow-sm`}>
+                                <IconComponent className={`h-5 w-5 ${item.iconColor}`} />
                               </div>
                               
-                              <h3 className="text-[0.9375rem] font-bold text-slate-900 leading-tight">
+                              <h3 className="text-[0.8125rem] font-bold text-slate-900 leading-tight">
                                 {item.question}
                               </h3>
                               
-                              <div className="flex items-center gap-1.5">
-                                <span className="text-[0.8125rem] text-blue-600 font-semibold">Learn More</span>
-                                <ChevronDown className="h-3.5 w-3.5 text-blue-600" />
+                              <div className="flex items-center gap-1">
+                                <span className="text-[0.6875rem] text-blue-600 font-semibold">Learn More</span>
+                                <ChevronDown className="h-3 w-3 text-blue-600" />
                               </div>
                             </div>
                           </AccordionTrigger>
                           
-                          <AccordionContent className="px-6 pb-6 pt-3">
-                            <p className="text-[0.8125rem] text-slate-700 leading-[1.6] text-center font-medium">
+                          <AccordionContent className="px-3 pb-3 pt-2">
+                            <p className="text-[0.75rem] text-slate-700 leading-[1.5] text-center font-medium">
                               {item.question === "How Much Does It Cost?" ? (
                                 <>Just $39 for your complete personalized <span className="whitespace-nowrap">lease-exit analysis.</span></>
                               ) : (

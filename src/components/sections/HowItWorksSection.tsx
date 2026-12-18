@@ -64,11 +64,7 @@ export function HowItWorksSection({ trackGetStartedClick }: HowItWorksSectionPro
         <div className="text-center mb-12 md:mb-16">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 md:mb-6 px-2">
             <span className="hidden sm:inline">How Your Lease Exit Guide Works</span>
-            <span className="block sm:hidden">
-              How Your Guide
-              <br />
-              Works
-            </span>
+            <span className="block sm:hidden text-2xl">How Your Guide Works</span>
           </h2>
           <p className="text-base sm:text-xl md:text-2xl text-slate-600 max-w-2xl mx-auto">
             Get a complete overview of your lease situation.<br />
@@ -161,7 +157,7 @@ export function HowItWorksSection({ trackGetStartedClick }: HowItWorksSectionPro
               <span className="block sm:hidden">Everything you need to understand your lease situation — no confusing jargon, just clear facts.</span>
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mt-6 md:mt-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-8 mt-6 md:mt-8">
               <div className="text-center p-5 md:p-6 md:min-h-[280px] lg:min-h-0 flex flex-col">
                 <div className="bg-blue-100 rounded-full w-14 h-14 md:w-16 md:h-16 flex items-center justify-center mx-auto mb-4">
                   <span className="text-blue-600 font-bold text-xl md:text-2xl">✓</span>
@@ -196,7 +192,7 @@ export function HowItWorksSection({ trackGetStartedClick }: HowItWorksSectionPro
             <div className="mt-8 md:mt-12 max-w-4xl mx-auto bg-blue-50 rounded-xl p-6 md:p-8 border border-blue-100">
               <h4 className="font-bold text-gray-900 mb-4 text-xl md:text-2xl text-center">Why Drivers Choose OverLeased</h4>
               <p className="text-gray-700 text-[0.9375rem] md:text-lg leading-relaxed text-center">
-                Most drivers are only shown one option at a time—return the vehicle, trade it in, or keep making payments. OverLeased brings the major lease-exit options together in one clear, vehicle-specific guide. You'll receive an estimated dealer trade-in value, practical scripts and calculations, and a complimentary payoff review to help you understand your next step.
+                Most drivers only hear about one option: return the car or keep paying. OverLeased shows you every way out, whether your car is worth more than you owe, and exactly what to do next, with a real person to help along the way.
               </p>
             </div>
 
@@ -213,7 +209,7 @@ export function HowItWorksSection({ trackGetStartedClick }: HowItWorksSectionPro
                     try { sessionStorage.setItem("forceScrollTopOnGetStarted", "1"); } catch {}
                   }}
                 >
-                  Get Your Guide Now
+                  Check My Lease Options →
                 </Link>
               </Button>
             </div>

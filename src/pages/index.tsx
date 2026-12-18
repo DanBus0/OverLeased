@@ -136,7 +136,9 @@ export default function HomePage() {
                   Get Your Guide Now
                 </h2>
                 <p className="text-[1rem] md:text-xl text-gray-600 mb-6 md:mb-8 max-w-2xl mx-auto">
-                  Stop guessing about your lease situation.
+                  Your car may be worth more than you owe.
+                  <br />
+                  Find out how to get out early.
                 </p>
                 <Button 
                   asChild
@@ -150,7 +152,7 @@ export default function HomePage() {
                       try { sessionStorage.setItem("forceScrollTopOnGetStarted", "1"); } catch {}
                     }}
                   >
-                    Get Your Lease Exit Guide
+                    Check My Lease Options →
                   </Link>
                 </Button>
               </div>
